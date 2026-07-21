@@ -1,4 +1,20 @@
 #  Muafiyet Analizi Sistemi
+NOT: DERSLER klasörü ilk versiyon için sadece buradakiler seçilerek tarama yapılabiliyordu. Ardından yüklenen her belge için sırasıyla üniversite ismi, ders adı, akts analizi ve haftalık program kısımları lineer analizle çekilebilecek şekilde değiştirildi.
+
+> [!Önemli]
+> 
+>
+> Projenin ilk sürümünde analiz işlemi yalnızca **`DERSLER`** klasöründe bulunan Bologna PDF'leri üzerinde gerçekleştiriliyordu.
+>
+> Daha sonraki geliştirmelerle sistem tamamen dinamik hale getirildi. Artık kullanıcı tarafından yüklenen her PDF için otomatik olarak:
+> - Üniversite adı
+> - Ders adı
+> - AKTS bilgisi
+> - Haftalık ders programı
+>
+> doğrusal analiz yöntemiyle tespit edilmekte ve herhangi bir üniversiteye ait Bologna ders içerikleri karşılaştırılabilmektedir.
+
+---
 
 Akademik ders muafiyet süreçlerini otomatikleştirmek amacıyla geliştirilen bu proje, farklı üniversitelere ait ders içeriklerini OCR ve doğal dil işleme teknikleri kullanarak analiz eder. Sistem, Bologna ders içeriklerini PDF formatından okuyarak hafta bazlı konu benzerliklerini hesaplar ve derslerin denkliği hakkında karar verir.
 
