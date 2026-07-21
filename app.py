@@ -36,8 +36,9 @@ THRESHOLD = 70.0
 
 MUTED_COLOR = "#898781"
 
+#başlık
 st.set_page_config(page_title="Ders Muafiyet Karşılaştırma", page_icon="🎓", layout="wide")
-st.title("🎓 Ders Muafiyet Karşılaştırma")
+st.title(" Ders Muafiyet Karşılaştırma")
 
 
 @st.cache_data(show_spinner=False)
@@ -108,7 +109,7 @@ def render_score_dashboard(df: pd.DataFrame, x_field: str, x_title: str) -> None
     st.altair_chart((bars + threshold_rule).properties(height=280), use_container_width=True)
 
 
-
+#içerik ekranı
 with st.form("stage1_form", border=False):
     ders_adi = st.text_input("Ders Adı (opsiyonel, sadece başlıklarda görünür)")
 
@@ -230,10 +231,10 @@ start_clicked = st.button(
 if start_clicked:
     result: dict = {}
     with st.status("Analiz yapılıyor...", expanded=True) as status:
-        status.write("🔎 Ders adı karşılaştırılıyor...")
+        status.write(" Ders adı karşılaştırılıyor...")
         result["name_similarity"] = compare_names(course_name_a, course_name_b)
 
-        status.write("📊 AKTS uygunluğu kontrol ediliyor...")
+        status.write(" AKTS uygunluğu kontrol ediliyor...")
         akts_rejected = ects_a is not None and ects_b is not None and ects_a > ects_b
         result["akts_rejected"] = akts_rejected
         result["ects_a"], result["ects_b"] = ects_a, ects_b
@@ -241,7 +242,7 @@ if start_clicked:
         if akts_rejected:
             status.update(label="AKTS uyuşmazlığı nedeniyle reddedildi", state="error")
         else:
-            status.write("📅 Haftalık içerik analiz ediliyor...")
+            status.write(" Haftalık içerik analiz ediliyor...")
          
             weeks_a = cached_weekly_table(home_bytes) or extract_weekly_content(text_a)
             weeks_b = cached_weekly_table(other_bytes) or extract_weekly_content(text_b)
@@ -252,7 +253,7 @@ if start_clicked:
                 result["mode"] = "weekly"
                 result["per_week"] = per_week
 
-                status.write("🧮 Genel sonuç (hafta sırasından bağımsız) hesaplanıyor...")
+                status.write(" Genel sonuç (hafta sırasından bağımsız) hesaplanıyor...")
                 result["overall"] = cached_overall_scope(
                     tuple(weeks_a.values()), tuple(weeks_b.values())
                 )
@@ -264,7 +265,7 @@ if start_clicked:
                 result["block_a"], result["block_b"] = block_a, block_b
 
                 if block_a and block_b:
-                    status.write("🧮 Genel sonuç hesaplanıyor...")
+                    status.write(" Genel sonuç hesaplanıyor...")
                     matches_a, matches_b, overall = cached_compare_blocks(
                         tuple(block_a), tuple(block_b)
                     )
