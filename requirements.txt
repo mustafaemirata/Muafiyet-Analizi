@@ -1,0 +1,7 @@
+streamlit
+pymupdf
+pdfplumber
+pytesseract
+pillow
+sentence-transformers
+scikit-learn
